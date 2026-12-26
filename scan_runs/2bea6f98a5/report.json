@@ -1,0 +1,205 @@
+{
+  "tool": "ScanIQ Hybrid QCR-BV + SQLmap detection backend",
+  "version": "1.1",
+  "target": "https://www.embryohotel.com/room-detail.php?id=3",
+  "status": "potential_sqli_detected",
+  "status_detail": {
+    "classification": "server_error",
+    "detail": "HTTP 5xx/server error signal; not itself proof of SQL injection."
+  },
+  "sqlmap_exit_code": 0,
+  "preflight": {
+    "status": "completed",
+    "http_status": 200,
+    "detail": "QCR-BV differential signals are triage evidence only; sqlmap performs deeper verification.",
+    "signals": [
+      {
+        "parameter": "id",
+        "signal": "Quote probe caused HTTP 5xx",
+        "status": "Potential",
+        "evidence": "Quote probe HTTP 500"
+      }
+    ],
+    "request_count": 4,
+    "baseline": {
+      "status": 200,
+      "content_length": 26314,
+      "response_time_ms": 1208.71
+    }
+  },
+  "qcrbv_signals": [
+    {
+      "parameter": "id",
+      "signal": "Quote probe caused HTTP 5xx",
+      "status": "Potential",
+      "evidence": "Quote probe HTTP 500"
+    }
+  ],
+  "findings": [
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "[19:30:56] [WARNING] heuristic (basic) test shows that GET parameter 'id' might not be SQL injectable"
+    },
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "[19:30:59] [INFO] GET parameter 'id' appears to be 'AND boolean-based blind - WHERE or HAVING clause' injectable"
+    },
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "[19:31:43] [INFO] GET parameter 'id' appears to be 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)' injectable"
+    },
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "[19:32:43] [INFO] target URL appears to be UNION injectable with 13 columns"
+    },
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "[19:32:44] [INFO] GET parameter 'id' is 'Generic UNION query (NULL) - 1 to 20 columns' injectable"
+    },
+    {
+      "source": "SQLmap",
+      "vulnerability": "Potential SQL Injection",
+      "classification": "Potential SQL injection finding",
+      "endpoint": "https://www.embryohotel.com/room-detail.php?id=3",
+      "parameter": "See SQLmap evidence line (parameter name is included when SQLmap reports it)",
+      "detection_method": "SQLmap automated technique (exact technique may be stated in console output)",
+      "confidence": "Tool-reported / needs manual validation",
+      "verification": "SQLmap reported an injectable signal; independent confirmation is still required.",
+      "reason": "Detection phrase matched in SQLmap console output; not treated as independently confirmed by ScanIQ.",
+      "tested_parameter": "SQLmap console line may name the parameter; see exact evidence.",
+      "baseline_vs_test": {
+        "baseline": "QCR-BV baseline status/content length/time recorded when available",
+        "test": "SQLmap technique-specific response evidence is in console log; exact response pair is not exposed by SQLmap parser."
+      },
+      "evidence": "GET parameter 'id' is vulnerable. Do you want to keep testing the others (if any)? [y/N] N"
+    }
+  ],
+  "dbms_evidence": [
+    "[19:31:08] [INFO] heuristic (extended) test shows that the back-end DBMS could be 'MySQL'",
+    "it looks like the back-end DBMS is 'MySQL'. Do you want to skip test payloads specific for other DBMSes? [Y/n] Y",
+    "[19:32:35] [WARNING] if UNION based SQL injection is not detected, please consider forcing the back-end DBMS (e.g. '--dbms=mysql')",
+    "[19:32:45] [INFO] the back-end DBMS is MySQL",
+    "back-end DBMS: MySQL >= 5.0.12"
+  ],
+  "sqlmap_console_log": "sqlmap_console.txt",
+  "evidence_report": {
+    "per_finding_fields": [
+      "reason",
+      "tested_parameter",
+      "baseline_vs_test",
+      "verification",
+      "confidence",
+      "exact_console_evidence"
+    ],
+    "qcrbv_baseline": {
+      "status": 200,
+      "content_length": 26314,
+      "response_time_ms": 1208.71
+    },
+    "qcrbv_test_signals": [
+      {
+        "parameter": "id",
+        "signal": "Quote probe caused HTTP 5xx",
+        "status": "Potential",
+        "evidence": "Quote probe HTTP 500"
+      }
+    ],
+    "sqlmap_console_evidence_file": "sqlmap_console.txt",
+    "confidence_policy": "ScanIQ does not label a result confirmed solely from an anomaly or console phrase; manual/independent validation is recommended."
+  },
+  "scan_optimization": {
+    "stages": [
+      "low-impact HTTP preflight and QCR-BV differential checks",
+      "SQLmap deeper detection after preflight"
+    ],
+    "qcrbv_request_count": 4,
+    "sqlmap_request_count": "Not reliably exposed by SQLmap console parser; see console log.",
+    "total_request_count": "QCR-BV exact count + SQLmap count unavailable; avoid presenting an invented total.",
+    "crawl_depth": 2,
+    "threads": 1,
+    "duplicate_request_policy": "QCR-BV baseline and probe calls are distinct by design; SQLmap session flushed per scan. No global response cache is used to avoid stale/security-sensitive responses."
+  },
+  "scope": {
+    "sqlmap_level": 2,
+    "risk": 1,
+    "techniques": "BEUSTQ",
+    "crawl_depth": 2,
+    "threads": 1,
+    "timeout_seconds": 12,
+    "retries": 1,
+    "detection_only": true
+  },
+  "limitations": [
+    "SQLmap does not guarantee 100% detection or coverage.",
+    "Scan only targets you own or are explicitly authorized to test.",
+    "No database dumping, OS shell, file write, tamper scripts, or WAF bypass enabled.",
+    "403/429 and authentication barriers are reported, not bypassed.",
+    "QCR-BV is an added differential triage method; research novelty requires evaluation against baseline tools.",
+    "Dynamic responses and application behavior may cause false positives or false negatives. Manually validate findings."
+  ]
+}

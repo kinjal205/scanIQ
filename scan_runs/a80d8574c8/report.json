@@ -1,0 +1,72 @@
+{
+  "tool": "ScanIQ Hybrid QCR-BV + SQLmap detection backend",
+  "version": "1.1",
+  "target": "https://www.embryohotel.com",
+  "status": "scan_completed_no_confirmed_finding",
+  "status_detail": null,
+  "sqlmap_exit_code": 0,
+  "preflight": {
+    "status": "no_query_parameters",
+    "http_status": 200,
+    "detail": "URL has no query parameters; SQLmap crawl/forms may discover more.",
+    "signals": [],
+    "request_count": 1,
+    "baseline": {
+      "status": 200,
+      "content_length": 2120,
+      "response_time_ms": 2352.44
+    }
+  },
+  "qcrbv_signals": [],
+  "findings": [],
+  "dbms_evidence": [],
+  "sqlmap_console_log": "sqlmap_console.txt",
+  "evidence_report": {
+    "per_finding_fields": [
+      "reason",
+      "tested_parameter",
+      "baseline_vs_test",
+      "verification",
+      "confidence",
+      "exact_console_evidence"
+    ],
+    "qcrbv_baseline": {
+      "status": 200,
+      "content_length": 2120,
+      "response_time_ms": 2352.44
+    },
+    "qcrbv_test_signals": [],
+    "sqlmap_console_evidence_file": "sqlmap_console.txt",
+    "confidence_policy": "ScanIQ does not label a result confirmed solely from an anomaly or console phrase; manual/independent validation is recommended."
+  },
+  "scan_optimization": {
+    "stages": [
+      "low-impact HTTP preflight and QCR-BV differential checks",
+      "SQLmap deeper detection after preflight"
+    ],
+    "qcrbv_request_count": 1,
+    "sqlmap_request_count": "Not reliably exposed by SQLmap console parser; see console log.",
+    "total_request_count": "QCR-BV exact count + SQLmap count unavailable; avoid presenting an invented total.",
+    "crawl_depth": 2,
+    "threads": 1,
+    "duplicate_request_policy": "QCR-BV baseline and probe calls are distinct by design; SQLmap session flushed per scan. No global response cache is used to avoid stale/security-sensitive responses."
+  },
+  "scope": {
+    "sqlmap_level": 2,
+    "risk": 1,
+    "techniques": "BEUSTQ",
+    "crawl_depth": 2,
+    "threads": 1,
+    "timeout_seconds": 12,
+    "retries": 1,
+    "detection_only": true
+  },
+  "limitations": [
+    "SQLmap does not guarantee 100% detection or coverage.",
+    "Scan only targets you own or are explicitly authorized to test.",
+    "No database dumping, OS shell, file write, tamper scripts, or WAF bypass enabled.",
+    "403/429 and authentication barriers are reported, not bypassed.",
+    "QCR-BV is an added differential triage method; research novelty requires evaluation against baseline tools.",
+    "Dynamic responses and application behavior may cause false positives or false negatives. Manually validate findings."
+  ]
+}

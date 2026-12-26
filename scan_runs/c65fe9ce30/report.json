@@ -1,0 +1,15 @@
+{
+  "target": "https://www.urlpk.com/",
+  "status": "possible_waf_or_security_block",
+  "preflight": {
+    "status": "possible_block",
+    "http_status": 200,
+    "detail": "Possible WAF/security challenge/server block detected in initial response. No bypass attempted.",
+    "signals": []
+  },
+  "sqlmap": "not run because initial response indicates an access/security barrier",
+  "findings": [],
+  "limitations": [
+    "No access-control or WAF bypass attempted."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "target": "https://www.embryohotel.com/room-detail.php?id=3",
+  "status": "setup_error",
+  "preflight": {
+    "status": "completed",
+    "http_status": 200,
+    "detail": "QCR-BV differential signals are triage evidence only; sqlmap performs deeper verification.",
+    "signals": [
+      {
+        "parameter": "id",
+        "signal": "Quote probe caused HTTP 5xx",
+        "status": "Potential",
+        "evidence": "Quote probe HTTP 500"
+      }
+    ],
+    "request_count": 4,
+    "baseline": {
+      "status": 200,
+      "content_length": 26314,
+      "response_time_ms": 10952.4
+    }
+  },
+  "error": "SQLmap not found. Install it or set SQLMAP_PATH to sqlmap.py/sqlmap.exe.",
+  "findings": [],
+  "qcrbv_signals": [
+    {
+      "parameter": "id",
+      "signal": "Quote probe caused HTTP 5xx",
+      "status": "Potential",
+      "evidence": "Quote probe HTTP 500"
+    }
+  ]
+}

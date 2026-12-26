@@ -1,0 +1,35 @@
+ScanIQ - Windows 11 setup
+========================
+
+1) Install Python 3.11 or 3.12 (64-bit) from https://www.python.org/downloads/windows/
+   During setup, tick: Add python.exe to PATH.
+
+2) Extract this ZIP to a normal folder, e.g. C:\\ScanIQ.
+
+3) Open Command Prompt in the ScanIQ_95pct_Dataset_Evaluation folder:
+   py -m venv .venv
+   .venv\\Scripts\\activate
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+
+4) Install SQLmap separately (it is not included in pip requirements):
+   - Download the official SQLmap ZIP from https://github.com/sqlmapproject/sqlmap
+   - Extract it to a folder, e.g. C:\\Tools\\sqlmap
+   - Set SQLMAP_PATH for this Command Prompt session:
+     set SQLMAP_PATH=C:\\Tools\\sqlmap\\sqlmap.py
+   If SQLmap is available on PATH or in the project's sqlmap\\sqlmap.py location, the app can also locate it.
+
+5) Start the Flask app:
+   python app.py
+   Open http://127.0.0.1:5000 in your browser.
+
+6) For a safe feature check, use a local test app or a target you own / have explicit written authorization to test.
+
+Dependencies listed in requirements.txt:
+Flask, requests, beautifulsoup4, scikit-learn, pandas, joblib.
+SQLmap is a separate tool and must be installed manually.
+
+Feature notes:
+- False Positive Reduction: QCR-BV paired true/false differences are repeated when suspicious; SQLmap output remains "tool-reported / needs manual validation", not auto-confirmed.
+- Smart Scan Optimization: preflight/QCR-BV runs before bounded SQLmap detection; one thread, crawl depth 0-3, timeout/retry settings. Exact QCR-BV request count is reported. SQLmap request count is not claimed unless reliably available in its console output.
+- Explainable Evidence: JSON report contains rationale, confidence policy, QCR baseline and signals, exact SQLmap console line, and console log filename. SQLmap parser does not expose exact raw baseline/test response pairs for every technique, so report flags that limitation rather than fabricating evidence.

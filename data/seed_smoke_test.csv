@@ -1,0 +1,31 @@
+payload,label
+1,normal
+42,normal
+alice,normal
+search term,normal
+2026-12-23,normal
+blue pen,normal
+0 OR 1=1,sqli
+1' OR '1'='1,sqli
+1 AND 1=2,sqli
+1 UNION SELECT NULL,sqli
+' OR 1=1--,sqli
+1; SELECT 1,sqli
+admin'--,sqli
+1 AND SLEEP(2),sqli
+1' AND 'a'='a,sqli
+1 OR 1=1#,sqli
+1) OR (1=1,sqli
+product-17,normal
+guest@example.com,normal
+hello world,normal
+9.99,normal
+2025,normal
+category=books,normal
+1' AND 1=2--,sqli
+1/**/OR/**/1=1,sqli
+1 ORDER BY 1,sqli
+John Smith,normal
+blue&green,normal
+10-20,normal
+"1' UNION SELECT 1,2--",sqli
